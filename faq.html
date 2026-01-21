@@ -36,7 +36,7 @@
 			<ul>
 				<li><a class="navPasta" href="/">Pasta</a></li>
 				<li><a class="navFAQActive" href="/faq.html">FAQ</a></li>
-				<li><a class="navContact" href="mailto:pasta@wessley.me">Contact</a></li>
+				<li><a class="navContact" href="#" onclick="openContactModal(); return false;">Contact</a></li>
 			</ul>
 		</div>
 
@@ -100,6 +100,42 @@
 		<div id="footer" class="alt">
 			<p>&copy; 2026 <a href="https://applorium.com">Applorium Ltd</a>. All rights reserved. <a href="/privacy.html">Privacy Policy</a></p>
 		</div>
+
+		<div id="contactModal" class="modal">
+			<div class="modal-content">
+				<button class="modal-close" onclick="closeContactModal()">&times;</button>
+				<h3>Contact Us</h3>
+				<p>Have a question or feedback about Pasta? We'd love to hear from you.</p>
+				<form action="https://formspree.io/f/mdaaywyw" method="POST">
+					<label>
+						Your email
+						<input type="email" name="email" required>
+					</label>
+					<label>
+						Your message
+						<textarea name="message" rows="5" required></textarea>
+					</label>
+					<button type="submit">Send Message</button>
+				</form>
+			</div>
+		</div>
+
+		<script>
+			function openContactModal() {
+				document.getElementById('contactModal').classList.add('active');
+				document.body.style.overflow = 'hidden';
+			}
+			function closeContactModal() {
+				document.getElementById('contactModal').classList.remove('active');
+				document.body.style.overflow = '';
+			}
+			document.getElementById('contactModal').addEventListener('click', function(e) {
+				if (e.target === this) closeContactModal();
+			});
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') closeContactModal();
+			});
+		</script>
 
 	</body>
 </html>
